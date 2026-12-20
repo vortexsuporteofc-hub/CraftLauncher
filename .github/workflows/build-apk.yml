@@ -11,31 +11,38 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
 
-      - uses: android-actions/setup-android@v3
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
-      - name: Extract project
+      - name: Extrair projeto
         run: |
           unzip -q 'CraftLauncher-3_openjdk (1).zip' -d extracted
-          find extracted -maxdepth 4 -name gradlew
+          find extracted -maxdepth 6 -name gradlew
 
-      - name: Build APK
+      - name: Compilar APK
         run: |
-          GRADLEW="$(find extracted -maxdepth 4 -name gradlew -type f | head -n 1)"
+          GRADLEW="$(find extracted -maxdepth 6 -name gradlew -type f | head -n 1)"
           test -n "$GRADLEW"
           cd "$(dirname "$GRADLEW")"
           chmod +x gradlew
           ./gradlew :app_pojavlauncher:assembleDebug --stacktrace
 
-      - uses: actions/upload-artifact@v4
+      - name: Enviar APK
+        uses: actions/upload-artifact@v4
         with:
-          name: CraftLauncher-debug-apk
+          name: CraftLauncher-APK
           path: extracted/**/build/outputs/apk/**/*.apk
           if-no-files-found: error
