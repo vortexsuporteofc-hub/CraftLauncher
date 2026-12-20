@@ -1,4 +1,3 @@
-
 name: Build CraftLauncher APK
 
 on:
@@ -29,7 +28,7 @@ jobs:
 
       - name: Extrair projeto
         run: |
-          unzip -q 'CraftLauncher-3_openjdk (1).zip' -d extracted
+          unzip -q 'CraftLauncher_openjdk.zip' -d extracted
           find extracted -maxdepth 6 -name gradlew
 
       - name: Compilar APK
