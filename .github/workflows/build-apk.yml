@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'CraftLauncher-3_openjdk (1).zip'
+      - 'CraftLauncher_openjdk.zip'
       - '.github/workflows/build-apk.yml'
 
 jobs:
